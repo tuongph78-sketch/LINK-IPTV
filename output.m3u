@@ -133,8 +133,6 @@ https://freem3u.xyz/api/live/play.m3u8?vid=184
 https://freem3u.xyz/api/live/play.m3u8?vid=186
 #EXTINF:-1 tvg-id="onvfamily",ON V Family (480p)
 https://vmttv.dpdns.org/tv360?id=187
-#EXTINF:-1 tvg-id="",ON Vie Drama (720p)
-http://dvrfl05.bozztv.com/vch_vchannel18/index.m3u8
 #EXTINF:-1 tvg-id="onviedramas",ON Vie Dramas (1080i)
 https://freem3u.xyz/api/live/play.m3u8?vid=177
 #EXTINF:-1 tvg-id="onviedramas",ON Vie Dramas (1080p)
@@ -243,3 +241,5 @@ https://dethich.pw/vtv9/index.m3u8
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/master.m3u8
 #EXTINF:-1 tvg-id="vtv10hd",VTV10 (720p)
 https://dethich.pw/vtv10/index.m3u8
+#EXTINF:-1 tvg-id="VTV3.vn@SD",VTV3 (576p)
+http://125hvt.ddns.net:21585/vtv3/playlist.m3u8
