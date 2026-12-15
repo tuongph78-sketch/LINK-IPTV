@@ -9,10 +9,19 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-M3U_URL = os.getenv(
-    "M3U_URL",
+DEFAULT_M3U_URLS = [
     "https://raw.githubusercontent.com/iptv-org/iptv/refs/heads/master/streams/vn.m3u",
-)
+    "https://dl.dropboxusercontent.com/s/o5vygit34v9ryly71gam4/coban66.m3u?rlkey=auyoon54hfubajt16nc7u7dbn&st=70gyvtcu&dl=0",
+]
+
+env_m3u_urls = os.getenv("M3U_URLS", "").strip()
+if env_m3u_urls:
+    M3U_URLS = [
+        u.strip() for u in re.split(r"[\n,]+", env_m3u_urls) if u.strip()
+    ]
+else:
+    M3U_URLS = DEFAULT_M3U_URLS
+
 EPG_URL = (
     os.getenv("EPG_URL", "https://lichphatsong.io.vn/epg.xml").strip()
     or "https://lichphatsong.io.vn/epg.xml"
@@ -152,8 +161,16 @@ def clean_alnum(text: str) -> str:
 
 
 def extract_attr(meta_part: str, attr_name: str) -> str:
-    match = re.search(rf'{re.escape(attr_name)}="([^"]*)"', meta_part)
+    match = re.search(rf'\b{re.escape(attr_name)}="([^"]*)"', meta_part, flags=re.IGNORECASE)
     return match.group(1).strip() if match else ""
+
+
+def set_or_replace_attr(meta_part: str, attr_name: str, value: str) -> str:
+    pattern = re.compile(rf'(\s*\b{re.escape(attr_name)}="[^"]*")', flags=re.IGNORECASE)
+    replacement = f' {attr_name}="{value}"'
+    if pattern.search(meta_part):
+        return pattern.sub(replacement, meta_part, count=1)
+    return f"{meta_part}{replacement}"
 
 
 def fetch_bytes(url: str) -> bytes:
@@ -171,6 +188,29 @@ def fetch_bytes(url: str) -> bytes:
     if data[:2] == b"\x1f\x8b":
         data = gzip.decompress(data)
     return data
+
+
+def fetch_merged_m3u(urls: list[str]) -> str:
+    merged_lines: list[str] = ["#EXTM3U"]
+    loaded_sources = 0
+
+    for url in urls:
+        try:
+            content = fetch_bytes(url).decode("utf-8", errors="replace")
+            for raw_line in content.splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#EXTM3U"):
+                    continue
+                merged_lines.append(line)
+            loaded_sources += 1
+            print(f"Đã tải M3U thành công: {url}")
+        except Exception as e:
+            print(f"Cảnh báo: Không tải được M3U từ {url} ({e}).", file=sys.stderr)
+
+    if loaded_sources == 0:
+        raise RuntimeError("Không tải được bất kỳ nguồn M3U nào.")
+
+    return "\n".join(merged_lines) + "\n"
 
 
 def extract_icon_url(channel_elem: ET.Element) -> str:
@@ -270,8 +310,8 @@ def resolve_epg_id(
         chosen = mapped_default or old_tvg_id
         return chosen, bool(chosen)
 
-    if mapped_default:
-        return mapped_default, mapped_default in icons_by_id
+    if mapped_default and mapped_default in icons_by_id:
+        return mapped_default, True
 
     for cand in candidate_ids_from_raw(old_tvg_id, title):
         if cand in icons_by_id:
@@ -288,7 +328,7 @@ def resolve_epg_id(
         if key and key in name_to_id:
             return name_to_id[key], True
 
-    return old_tvg_id, False
+    return mapped_default or old_tvg_id, False
 
 
 def find_icon_url(
@@ -356,24 +396,33 @@ def build_m3u(
                 )
                 source_type = "epg" if logo_url else "none"
 
-            dur_match = re.match(r"^(#EXTINF:[^\s,]+)", meta_part)
-            prefix = dur_match.group(1) if dur_match else "#EXTINF:-1"
+            updated_meta = meta_part
+            if matched_id:
+                updated_meta = set_or_replace_attr(updated_meta, "tvg-id", matched_id)
 
             if source_type == "existing":
-                logo_attrs = f' tv-logo="{logo_url}"'
+                updated_meta = set_or_replace_attr(updated_meta, "tv-logo", logo_url)
                 if existing_tvg_logo:
-                    logo_attrs += f' tvg-logo="{existing_tvg_logo}"'
+                    updated_meta = set_or_replace_attr(updated_meta, "tvg-logo", existing_tvg_logo)
             elif source_type == "epg":
-                logo_attrs = f' tv-logo="{logo_url}" tvg-logo="{logo_url}"'
-            else:
-                logo_attrs = ""
+                updated_meta = set_or_replace_attr(updated_meta, "tv-logo", logo_url)
+                updated_meta = set_or_replace_attr(updated_meta, "tvg-logo", logo_url)
 
-            new_extinf = f'{prefix} tvg-id="{matched_id}"{logo_attrs},{title}'
+            new_extinf = f"{updated_meta},{title}"
 
+            extra_tag_lines: list[str] = []
             stream_url = ""
-            if i + 1 < len(lines) and not lines[i + 1].startswith("#"):
-                stream_url = lines[i + 1]
-                i += 1
+            j = i + 1
+            while j < len(lines):
+                candidate_line = lines[j]
+                if candidate_line.startswith("#EXTINF:"):
+                    break
+                if candidate_line.startswith("#"):
+                    extra_tag_lines.append(candidate_line)
+                    j += 1
+                    continue
+                stream_url = candidate_line
+                break
 
             if stream_url:
                 total += 1
@@ -393,7 +442,9 @@ def build_m3u(
                     )
 
                 out_lines.append(new_extinf)
+                out_lines.extend(extra_tag_lines)
                 out_lines.append(stream_url)
+                i = j
         i += 1
 
     return (
@@ -407,9 +458,9 @@ def build_m3u(
 
 
 def main():
-    print(f"Đang tải M3U từ {M3U_URL} và EPG từ {EPG_URL}...")
+    print(f"Đang tải {len(M3U_URLS)} nguồn M3U và EPG từ {EPG_URL}...")
     try:
-        m3u_text = fetch_bytes(M3U_URL).decode("utf-8", errors="replace")
+        m3u_text = fetch_merged_m3u(M3U_URLS)
     except Exception as e:
         print(f"Lỗi khi tải M3U: {e}", file=sys.stderr)
         sys.exit(1)
