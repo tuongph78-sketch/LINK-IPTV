@@ -705,7 +705,7 @@ https://zoomoo-samsungau.amagi.tv/playlist1080p.m3u8
 #EXTINF:-1 tvg-id="4830" group-title="KÊNH THIẾT YẾU" tvg-logo="https://i.imgur.com/hV4VIs2.png" tv-logo="https://i.imgur.com/hV4VIs2.png",Первый канал Азия
 http://cdn4.skygo.mn/live/disk1/ORt/HLSv3-FTA/ORt.m3u8
 #EXTINF:-1 tvg-id="2547" group-title="KÊNH THIẾT YẾU" tvg-logo="https://i.imgur.com/T42cuYx.png" tv-logo="https://i.imgur.com/T42cuYx.png",Россия РТР
-https://streaming.televizor24.cc/live/211-req_offset_28000000-req_window_0-1k_v5.m3u8
+https://streaming.thestream.cyou/live/211-req_offset_28000000-req_window_0-1k_v5.m3u8
 #EXTINF:-1 tvg-id="2060" group-title="KÊNH THỂ THAO" tvg-logo="https://i.imgur.com/kFdooR4.png" tv-logo="https://i.imgur.com/kFdooR4.png",Матч!
 http://tv.tuva.ru/machtv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="4" group-title="KÊNH THIẾT YẾU" tvg-logo="https://i.imgur.com/DtQX5P2.png" tv-logo="https://i.imgur.com/DtQX5P2.png",НТВ
@@ -722,7 +722,7 @@ http://stream.smotrim.ru/hls/karusel/playlist_3.m3u8
 #EXTINF:-1 tvg-id="3004" group-title="KÊNH THIẾT YẾU" tvg-logo="https://i.postimg.cc/TLpzw91p/OTR.png" tv-logo="https://i.postimg.cc/TLpzw91p/OTR.png",Общественное Телевидение России
 https://flussonic.mkpnet.ru/tv-22ed9087cd194d2b/video.m3u8
 #EXTINF:-1 tvg-id="3" group-title="KÊNH THIẾT YẾU" tvg-logo="https://i.imgur.com/ZP0D6Rd.png" tv-logo="https://i.imgur.com/ZP0D6Rd.png",ТВ Центр
-http://stitch.teletarget.ru/vintera/tvcsd/index.m3u8
+http://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="18" group-title="KÊNH THIẾT YẾU" tvg-logo="https://i.imgur.com/0Tu5lte.png" tv-logo="https://i.imgur.com/0Tu5lte.png",Рен ТВ
 https://flussonic.mkpnet.ru/tv-44dfec2799c5738e/video.m3u8
 #EXTINF:-1 tvg-id="222" group-title="KÊNH ĐẶC SẮC" tvg-logo="https://i.imgur.com/yY39nMg.png" tv-logo="https://i.imgur.com/yY39nMg.png",Спас
