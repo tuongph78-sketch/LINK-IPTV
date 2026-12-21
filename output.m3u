@@ -915,7 +915,7 @@ https://flussonic.mkpnet.ru/tv-c385ec3bab3a3605/video.m3u8
 https://flussonic.mkpnet.ru/tv-3d1cedf99303d057/video.m3u8
 #EXTINF:-1 tvg-id="300114" group-title="KÊNH PHIM TRUYỆN" tvg-logo="https://i.imgur.com/klRvhR5.png" tv-logo="https://i.imgur.com/klRvhR5.png",viju+ Premiere
 https://flussonic.mkpnet.ru/tv-e107d21a90cb808f/video.m3u8
-#EXTINF:-1 tvg-id="1991" group-title="KÊNH PHIM TRUYỆN" tvg-logo="https://i.imgur.com/zbkhImD.png" tv-logo="https://i.imgur.com/zbkhImD.png",Дом Кино Int.
+#EXTINF:-1 tvg-id="1991" group-title="KÊNH PHIM TRUYỆN" tvg-logo="https://i.imgur.com/zbkhImD.png" tv-logo="https://i.imgur.com/zbkhImD.png",Дом Кино International
 http://cdn4.skygo.mn/live/disk1/DomPremium/HLSv3-FTA/DomPremium.m3u8
 #EXTINF:-1 tvg-id="2300" tvg-logo="https://i.imgur.com/ZH5LuXU.png" group-title="KÊNH PHIM TRUYỆN" tv-logo="https://i.imgur.com/ZH5LuXU.png",Дорама
 https://fs.uplink.kz/dorama/tracks-v1a1/mono.ts.m3u8
