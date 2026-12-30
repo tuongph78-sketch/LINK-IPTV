@@ -462,6 +462,8 @@ https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8
 https://cdn4.skygo.mn/live/disk1/Bloomberg/HLSv3-FTA/Bloomberg.m3u8
 #EXTINF:-1 tvg-id="BoonniyomTV.th@SD" tvg-logo="https://i.imgur.com/KvdFCD5.png" group-title="KÊNH ĐẶC SẮC" tv-logo="https://i.imgur.com/KvdFCD5.png",Boonniyom TV
 https://live.x2.co.th/live/bntv.m3u8
+#EXTINF:-1 tvg-id="BRT1.cy@SD" tvg-logo="https://i.imgur.com/gOPAi2c.png" group-title="KÊNH TỔNG HỢP NUỚC NGOÀI" tv-logo="https://i.imgur.com/gOPAi2c.png",BRT 1
+https://edge.kuzeykibrissmart.tv/brt1hd/bant1/chunks.m3u8
 #EXTINF:-1 tvg-id="" group-title="KÊNH TIN TỨC" tvg-logo="https://i.ibb.co/21sXZ3GT/24h.png" tv-logo="https://i.ibb.co/21sXZ3GT/24h.png",Canal 24 Horas
 https://ztnr.rtve.es/ztnr/1694255.m3u8
 #EXTINF:-1 tvg-id="cartoonhd" group-title="KÊNH THIẾU NHI" group-logo="https://i.imgur.com/gQWANtJ.png" tvg-logo="https://i.imgur.com/6oXQdBZ.png" tv-logo="https://i.imgur.com/6oXQdBZ.png",CARTOON NETWORK HD
@@ -621,8 +623,6 @@ https://live.kh.malimarcdn.com/live/tvk.stream/playlist.m3u8
 http://cdn4.skygo.mn/live/disk1/Warner/HLSv3-FTA/Warner.m3u8
 #EXTINF:-1 group-title="KÊNH TIN TỨC" tvg-logo="https://i.imgur.com/SSQxzsd.png" tv-logo="https://i.imgur.com/SSQxzsd.png",YTN
 https://tistory1.daumcdn.net/tistory/2864485/skin/images/CATV_215_6B2BDBDE.m3u8
-#EXTINF:-1 tvg-id="" group-title="KÊNH TỔNG HỢP NUỚC NGOÀI" tvg-logo="https://i.imgur.com/APpNWp4.png" tv-logo="https://i.imgur.com/APpNWp4.png",WDR International
-https://wdr-live.ard-mcdn.de/wdr/live/hls/int/master.m3u8
 #EXTINF:-1 tvg-id="ZabbChannel.th@SD" tvg-logo="https://i.imgur.com/4TMtUjW.png" group-title="KÊNH TỔNG HỢP NUỚC NGOÀI" tv-logo="https://i.imgur.com/4TMtUjW.png",Zabb Channel
 https://vdo.plathong.net/flash7057/flash7057/playlist.m3u8
 #EXTINF:-1 group-title="KÊNH TIN TỨC" tvg-logo="https://i.postimg.cc/nrW9bkzs/Zee-News.png" tv-logo="https://i.postimg.cc/nrW9bkzs/Zee-News.png",Zee News
