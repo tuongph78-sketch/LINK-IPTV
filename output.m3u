@@ -566,9 +566,8 @@ http://cdn4.skygo.mn/live/disk1/ORt/HLSv3-FTA/ORt.m3u8
 https://streaming.thestream.cyou/live/211-req_offset_28000000-req_window_0-1k_v5.m3u8
 #EXTINF:-1 tvg-id="2060" group-title="KÊNH THỂ THAO" tvg-logo="https://i.imgur.com/kFdooR4.png" tv-logo="https://i.imgur.com/kFdooR4.png",Матч!
 http://tv.tuva.ru/machtv/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="4" group-title="KÊNH THIẾT YẾU" tvg-logo="https://i.imgur.com/DtQX5P2.png" tv-logo="https://i.imgur.com/DtQX5P2.png",НТВ
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0
-http://cdn.ntv.ru/ntv-spb/tracks-v1a1/playlist.m3u8
+#EXTINF:-1 tvg-id="300055" group-title="KÊNH THIẾT YẾU" tvg-logo="https://i.ibb.co/kHq5d0z/20210825-021544.png" tv-logo="https://i.ibb.co/kHq5d0z/20210825-021544.png",НТВ Мир
+https://streaming.televizor24.cc/live/213-req_offset_28000000-req_window_0-1k_v5.m3u8
 #EXTINF:-1 tvg-id="2366" group-title="KÊNH THIẾT YẾU" tvg-logo="https://i.imgur.com/8VKc2Ya.png" tv-logo="https://i.imgur.com/8VKc2Ya.png",Пятый канал International
 https://cdn4.skygo.mn/live/disk1/Channel_5/HLSv3-FTA/Channel_5.m3u8
 #EXTINF:-1 tvg-id="187" group-title="KÊNH ĐẶC SẮC" tvg-logo="https://i.imgur.com/S12gaLc.png" tv-logo="https://i.imgur.com/S12gaLc.png",Россия Культура
@@ -822,6 +821,9 @@ http://tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8
 http://vod.tuva.ru/nauka2/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="2450" group-title="KÊNH ĐẶC SẮC" tvg-logo="https://i.imgur.com/67ZVDKW.png" tv-logo="https://i.imgur.com/67ZVDKW.png",Наша Тема
 http://live-3.otcnet.ru/nashatema/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="300166" group-title="KÊNH ĐẶC SẮC" tvg-logo="https://i.imgur.com/W7ste2f.png" tv-logo="https://i.imgur.com/W7ste2f.png",НТВ Неизвестная Россия
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0
+http://cdn.ntv.ru/unknown_russia/tracks-v1a1/playlist.m3u8
 #EXTINF:-1 tvg-id="2111" group-title="KÊNH ĐẶC SẮC" tvg-logo="https://i.imgur.com/Ub3gojM.png" tv-logo="https://i.imgur.com/Ub3gojM.png",Калейдоскоп ТВ
 http://serv25.vintera.tv:8081/kaleidoscop/kaleidoscop_sd/playlist.m3u8
 #EXTINF:-1 tvg-id="Magnat.ru" tvg-logo="https://i.imgur.com/r485aZL.png" group-title="KÊNH ĐẶC SẮC" tv-logo="https://i.imgur.com/r485aZL.png",МАГНАТ
